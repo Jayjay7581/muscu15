@@ -66,15 +66,15 @@ const BED='<rect class="m" x="138" y="72" width="58" height="36"/>';
 const EX=[
 {n:"Assis-debout",svg:S('<path class="m" d="M40 48V76H72M44 76V108M70 76V108"/><circle cx="58" cy="36" r="8"/><path d="M58 46V76H86V106"/><circle class="a" cx="140" cy="26" r="8"/><path class="a" d="M140 36V74M140 74L130 106M140 74L150 106"/>'),
  v:["Descente lente, bras croisés","Descente de 3 s, sans les mains","Une jambe, main sur le lit en appui","Une jambe, descente de 3 s"]},
-{n:"Pompes inclinées",svg:S(BED+'<circle cx="150" cy="50" r="7"/><path d="M26 106L82 82L136 62L146 74"/>'),
+{n:"Pompes inclinées",svg:S(BED+'<circle cx="147" cy="36" r="7"/><path d="M30 106L134 44L142 72"/><circle class="a" cx="155" cy="53" r="7"/><path class="a" d="M30 106L143 62L142 72"/>'),
  v:["Mains sur le lit","Mains sur le lit, descente de 3 s","Mains sur la chaise (calée au mur)","Mains sur la chaise, descente de 3 s"]},
-{n:"Pont fessier",svg:S('<rect class="m" x="8" y="76" width="62" height="32"/><circle cx="52" cy="66" r="7"/><path d="M60 74L106 58L138 76L146 106"/><path class="a" d="M60 76L108 78L138 76"/>'),
+{n:"Pont fessier",svg:S('<circle cx="24" cy="97" r="7"/><path d="M34 102H92L126 70L146 106"/><path class="a" d="M34 102L88 83L126 70"/>'),
  v:["Monte le bassin, serre 1 s","Tiens 2 s en haut","Une jambe levée, en alternant","Une jambe, tenue 2 s"]},
-{n:"Dips sur chaise",svg:S('<path class="m" d="M118 76H176M122 76V108M172 76V108"/><circle cx="106" cy="40" r="7"/><path d="M108 52L104 86L138 84L142 106M108 52L122 74"/>'),
+{n:"Dips sur chaise",svg:S('<path class="m" d="M8 46V76H42M12 76V108M38 76V108"/><circle cx="56" cy="33" r="7"/><path d="M56 43L60 84L90 82L92 106M56 43L42 74"/><path class="m" d="M106 46V76H140M110 76V108M136 76V108"/><circle class="a" cx="156" cy="48" r="7"/><path class="a" d="M156 58L160 98L188 82L190 106M156 58L142 62L140 74"/>'),
  v:["Genoux fléchis, petite amplitude","Genoux fléchis, amplitude complète","Jambes mi-tendues","Jambes tendues, descente de 3 s"]},
 {n:"Gainage incliné",svg:S(BED+'<circle cx="150" cy="50" r="7"/><path d="M26 106L136 62L146 74"/>'),
  v:["Mains sur le lit, corps droit","Mains sur la chaise, corps droit","Avant-bras sur le lit","Avant-bras sur la chaise"]},
-{n:"Superman sur le lit",svg:S('<rect class="m" x="14" y="72" width="172" height="36"/><circle cx="50" cy="52" r="7"/><path d="M58 62H122L176 48M58 62L24 50"/>'),
+{n:"Superman sur le lit",svg:S('<rect class="m" x="14" y="72" width="172" height="36"/><circle cx="50" cy="55" r="7"/><path d="M20 66H178"/><path class="a" d="M58 66L20 46M122 66L178 48"/>'),
  v:["Bras et jambes ensemble","Tiens 2 s en haut","Bras et jambe opposés, en alternant","Tiens 3 s en haut"]}];
 const PH=[{m:"Mois 1-2",a:0,b:2,e:30,r:15,t:2,w:180,s:180},{m:"Mois 3-5",a:2,b:5,e:40,r:15,t:2,w:120,s:120},{m:"Mois 6-8",a:5,b:8,e:45,r:15,t:2,w:90,s:90},{m:"Mois 9-12",a:8,b:12,e:50,r:10,t:2,w:90,s:90}];
 let D={start:null,done:[]};try{D=JSON.parse(localStorage.getItem("m15"))||D}catch(e){}
