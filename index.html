@@ -19,6 +19,7 @@ nav a{flex:1;text-align:center;padding:14px 4px;font-weight:700;color:var(--mut)
 .st{display:flex;gap:8px}.st div{flex:1;text-align:center}.st b{font-size:26px;display:block;color:var(--acc)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.cal i{aspect-ratio:1;border-radius:8px;background:var(--line);font:12px/2.4 system-ui;text-align:center;font-style:normal}
 .cal i.d{background:linear-gradient(135deg,#efd9a4,#c59b55);color:#1a1409}.cal i.t{outline:2px solid var(--acc)}
+.cal i.r{background:rgba(79,143,240,.22);color:#a9c4f5}
 .cur{border-color:var(--acc);border-width:2px}
 .mo{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:8px}.mo i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:3px}
 #tm{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:9}
@@ -83,24 +84,26 @@ const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const today=ymd(new Date());if(!D.start){D.start=today;save()}
 const mois=Math.floor((new Date(today)-new Date(D.start))/(30.44*864e5));
 const pi=Math.max(0,PH.findIndex(p=>mois<p.b)<0?3:PH.findIndex(p=>mois<p.b)),P=PH[pi];
-const isDone=D.done.includes(today);
+let isDone=D.done.includes(today);
 const set=()=>{if(isDone)D.done=D.done.filter(x=>x!==today);else D.done.push(today);save();go(tab)};
 let tab="j";
-function streak(){let n=0,d=new Date();if(!D.done.includes(ymd(d)))d.setDate(d.getDate()-1);while(D.done.includes(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-function J(){return`<h1>Séance du jour</h1><p class="sub">${P.m} · mois ${Math.min(mois+1,12)}/12 · ${P.t} tours · ${P.e} s effort / ${P.r} s repos · 15 min</p>
-<button onclick="run()">Lancer la séance</button><button class="${isDone?'ok':'s'}" onclick="set()">${isDone?'✓ Séance faite aujourd\'hui':'Marquer comme faite'}</button>
+function prevD(k){const d=new Date(k+"T12:00:00");d.setDate(d.getDate()-1);return ymd(d)}
+function restInfo(k){const m=Math.floor((new Date(k)-new Date(D.start))/(30.44*864e5)),M=m>=5?5:6,R=m>=5?2:1;let g=0,x=prevD(k);while(g<R&&x>=D.start&&!D.done.includes(x)){g++;x=prevD(x)}if(g>=R)return null;let n=0;while(D.done.includes(x)){n++;x=prevD(x)}return n>=M?{i:g+1,r:R,n}:null}
+function streak(){let n=0,k=today;for(let i=0;i<4000;i++){if(D.done.includes(k))n++;else if(k!=today&&!restInfo(k))break;if(k<=D.start)break;k=prevD(k)}return n}
+function J(){const R=!isDone&&restInfo(today);return`<h1>${R?"Jour de repos":"Séance du jour"}</h1><p class="sub">${P.m} · mois ${Math.min(mois+1,12)}/12 · ${P.t} tours · ${P.e} s effort / ${P.r} s repos · 15 min</p>${R?`<div class="card cur"><b>Repos ${R.i}/${R.r}</b><p class="sub" style="margin-top:4px">${R.n} séances de suite : récupération aujourd'hui. Marche ou étirements légers.</p></div>`:""}
+<button class="${R?'s':''}" onclick="run()">${R?"Faire la séance quand même":"Lancer la séance"}</button><button class="${isDone?'ok':'s'}" onclick="set()">${isDone?'✓ Séance faite aujourd\'hui':'Marquer comme faite'}</button>
 ${EX.map(x=>`<div class="card ex">${x.svg}<div><b>${x.n}</b><span>${x.v[pi]}</span></div></div>`).join("")}
 <p class="sub">Échauffement ${P.w/60} min au début, étirements ${P.s/60} min à la fin. Chaise calée contre le mur.</p>${VC()}`}
 function Pg(){return`<h1>Programme sur 12 mois</h1><p class="sub">Même durée, exercices plus durs à chaque étape.</p>`+PH.map((p,i)=>`<div class="card ${i==pi?'cur':''}"><b>${p.m}</b> <span class="sub">${p.t} tours · ${p.e} s / ${p.r} s</span><ul style="padding-left:18px;margin-top:6px;font-size:14px">${EX.map(x=>`<li><b>${x.n}</b> : ${x.v[i]}</li>`).join("")}</ul></div>`).join("")}
 function Su(){const n=new Date(),y=n.getFullYear(),mo=n.getMonth(),dm=new Date(y,mo+1,0).getDate(),off=(new Date(y,mo,1).getDay()+6)%7;
-let c="";for(let i=0;i<off;i++)c+="<i></i>";for(let d=1;d<=dm;d++){const k=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");c+=`<i class="${D.done.includes(k)?'d':''} ${k==today?'t':''}">${d}</i>`}
+let c="";for(let i=0;i<off;i++)c+="<i></i>";for(let d=1;d<=dm;d++){const k=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");c+=`<i class="${D.done.includes(k)?'d':(k<=today&&restInfo(k)?'r':'')} ${k==today?'t':''}">${d}</i>`}
 const cnt=Array(12).fill(0);D.done.forEach(k=>{const m=Math.floor((new Date(k)-new Date(D.start))/(30.44*864e5));if(m>=0&&m<12)cnt[m]++});const mx=Math.max(1,...cnt);
 return`<h1>Suivi</h1><div class="card st"><div><b>${streak()}</b>jours de suite</div><div><b>${D.done.length}</b>séances</div><div><b>${D.done.length*15}</b>minutes</div></div>
 <div class="card"><b>Année : mois ${Math.min(mois+1,12)}/12</b><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,(new Date(today)-new Date(D.start))/(365*864e5)*100)}%"></i></div></div>
-<div class="card"><b>${n.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</b><div class="cal">${c}</div></div>
+<div class="card"><b>${n.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</b><div class="cal">${c}</div><p class="sub" style="margin-top:8px">Doré : séance faite · Bleu : jour de repos</p></div>
 <div class="card"><b>Séances par mois du programme</b><div class="mo">${cnt.map(v=>`<i style="height:${v/mx*100}%" title="${v}"></i>`).join("")}</div></div>
 <button class="s" onclick="if(confirm('Recommencer le programme à zéro ?')){D={start:today,done:[],voice:D.voice};save();location.reload()}">Recommencer le programme</button>`}
-function go(t){tab=t;v.innerHTML={j:J,p:Pg,s:Su}[t]();document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==t))}
+function go(t){tab=t;isDone=D.done.includes(today);v.innerHTML={j:J,p:Pg,s:Su}[t]();document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==t))}
 document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>go(a.dataset.t));go("j");
 /* minuteur */
 let ST=[],si=0,left=0,iv=null,pause=false,AC,GB=null,hold=false,tok=0,NEX=0,CUM=[0],TOT=1;
